@@ -65,10 +65,6 @@ h1 em{font-style:normal;display:inline-block;padding-right:.08em;background:line
 .opens{margin:0 0 16px;font-size:.86rem;color:var(--dim)}
 .opens b{display:inline-block;margin-right:10px;font-family:Caveat,cursive;font-size:2rem;line-height:1;color:var(--pink);transform:rotate(-2deg)}
 .opens .tally .n{color:var(--ink);font-weight:700}
-.opens .bar{display:block;max-width:560px;height:8px;margin-top:10px;border-radius:99px;background:rgba(255,255,255,.75);border:1px solid var(--line);overflow:hidden}
-.opens .bar[hidden]{display:none}
-.opens .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff5fa2,#8f6bff,#2fa8e8,#ffa93b);transition:width 1.2s ease-out}
-.close .opens .bar{margin-left:auto;margin-right:auto}
 .rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
 .rooms div{padding:16px 16px 14px;border-radius:10px;background:rgba(255,255,255,.55);border:1px solid var(--line);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7)}
 .rooms h3{font-family:Caveat,cursive;font-size:1.55rem;line-height:1;color:var(--navy);margin:0 0 6px}
@@ -134,7 +130,7 @@ footer a{margin-left:22px}footer a:first-child{margin-left:0}footer a:hover{colo
  .sub,.join,.share{margin-left:auto;margin-right:auto}.join,.share{justify-content:center}.join.done b{transform-origin:center}
  .disc{width:min(86vw,420px);margin-top:14px}
  .slides{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.rooms{grid-template-columns:1fr 1fr}
- .opens .bar{margin-left:auto;margin-right:auto}.opens b{margin-right:0}.opens .tally{display:block;margin-top:4px}.opens .tally[hidden]{display:none}
+ .opens b{margin-right:0}.opens .tally{display:block;margin-top:4px}.opens .tally[hidden]{display:none}
  section{padding:48px 0}
 }
 @media (max-width:480px){
@@ -164,12 +160,12 @@ footer a{margin-left:22px}footer a:first-child{margin-left:0}footer a:hover{colo
       <p class="kicker">A new way to meet your person</p>
       <h1>What if something went out and <em>found your person for you?</em></h1>
       <p class="sub">Your VibeJibe is your digital representative for Dating. It gets to know you, goes out to clubs where other people's VibeJibes meet, and comes back when it has met someone you could love.</p>
-<p class="opens"><b>New York opens at 500.</b> <span class="tally" hidden><span class="n"></span> people are in.</span><i class="bar" hidden><i></i></i></p>
+<p class="opens"><b>Five people open your door.</b> <span class="tally" hidden><span class="n"></span> people are on the list.</span></p>
       <form class="join" novalidate>
         <input type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address" required>
         <input class="place" type="text" name="place" autocomplete="postal-code" placeholder="ZIP code or city" aria-label="Your ZIP code or city" maxlength="80" required>
         <button class="cta" type="submit">Join the waiting list</button>
-        <p class="fine" role="status">The waiting list is free and gets in first. Your VibeJibe is $19.99 a month after 30 free messages. The first 500 people in and around New York City to create their VibeJibe pay $14.99.<span class="left"></span></p>
+        <p class="fine" role="status">The waiting list is free. So is your VibeJibe until your door opens: when at least five people here fit what you are looking for and are looking for someone like you. After that it is $19.99 a month. The first 500 people in and around New York City to create their VibeJibe pay $14.99.<span class="left"></span></p>
       </form>
       <a class="more" href="#how">See how it works</a>
     </div>
@@ -222,8 +218,8 @@ footer a{margin-left:22px}footer a:first-child{margin-left:0}footer a:hover{colo
 
   <section class="close" id="join">
     <h2>Send yours out.</h2>
-    <p class="lead">The clubs open in New York first, when 500 people in and around the city are on the list. New York means the five boroughs and the towns close to them: Nassau County, southern Westchester, and across the Hudson from Jersey City and Hoboken up to Fort Lee and Hackensack. Join now and you are among the first through the door. Live somewhere else? Join anyway, and your city moves up the line.</p>
-    <p class="opens"><b>New York opens at 500.</b> <span class="tally" hidden><span class="n"></span> people are in.</span><i class="bar" hidden><i></i></i></p>
+    <p class="lead">The clubs open in New York first. Your VibeJibe goes in when at least five people here fit what you are looking for and are looking for someone like you. New York means the five boroughs and the towns close to them: Nassau County, southern Westchester, and across the Hudson from Jersey City and Hoboken up to Fort Lee and Hackensack. Join now, create your VibeJibe, and you are counted from that day. Live somewhere else? Join anyway, and your city moves up the line.</p>
+    <p class="opens"><b>Five people open your door.</b> <span class="tally" hidden><span class="n"></span> people are on the list.</span></p>
     <form class="join" novalidate>
         <input type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address" required>
         <input class="place" type="text" name="place" autocomplete="postal-code" placeholder="ZIP code or city" aria-label="Your ZIP code or city" maxlength="80" required>
@@ -251,8 +247,6 @@ function tally() {
     document.querySelectorAll('.opens').forEach(function (o) {
       o.querySelector('.n').textContent = d.nyc.toLocaleString('en-US');
       o.querySelector('.tally').hidden = false;
-      var bar = o.querySelector('.bar'); bar.hidden = false;
-      bar.firstElementChild.style.width = Math.min(100, 100 * d.nyc / d.goal) + '%';
     });
   }).catch(function () {});
 }
@@ -273,17 +267,17 @@ function tag(v) { return (v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').sli
 // After joining: the person's own link to send to friends, and how many people in the New York area it has brought.
 function joined(code, nyc, email, place) {
   var link = 'https://vibejibe.me/?r=' + code;
-  var words = 'My VibeJibe is going out to find me a date. It talks with other people\'s VibeJibes and comes back when it has met someone I could love. New York opens when 500 people in and around the city are on the list. Join here:';
+  var words = 'My VibeJibe is going out to find me a date. It talks with other people\'s VibeJibes and comes back when it has met someone I could love. It is opening in New York. Join here:';
   document.querySelectorAll('form.join').forEach(function (f) {
     f.classList.add('done');
     f.innerHTML = '<b>You are on the list.</b>'
       + (email ? '<p class="fine">We will write to ' + email.replace(/[<>&"]/g, '') + (nyc ? ' when New York opens.' : ' when the clubs open where you live.') + '</p>' : '')
-      + '<p class="fine">' + (nyc ? 'Every person you bring from in or around New York opens it sooner, and puts one more person in the room who could be yours.' : 'Every person you bring from your city moves it up the line.') + ' This is your link to send to friends:</p>'
+      + '<p class="fine">' + (nyc ? 'Every person you bring from in or around New York puts one more person in the room who could be yours.' : 'Every person you bring from your city moves it up the line.') + ' This is your link to send to friends:</p>'
       + '<div class="share"><input type="text" readonly aria-label="Your link to send to friends" value="' + link + '"><button type="button" class="copy">Copy link</button>'
       + (navigator.share ? '<button type="button" class="send">Send it</button>' : '') + '</div>'
       + '<p class="fine brought" role="status"></p>'
       + '<a class="cta" href="' + APP + '/signup' + (email ? '?email=' + encodeURIComponent(email) + '&place=' + encodeURIComponent(place) : '') + '">Meet your VibeJibe now</a>'
-      + '<p class="fine">You do not have to wait for opening night. Create your VibeJibe today and it starts getting to know you. Your first 30 messages are free.</p>';
+      + '<p class="fine">Create your VibeJibe today and answer two questions: who you are and who you want to meet. You are counted from that day, and talking with your VibeJibe is free until your door opens.</p>';
     var box = f.querySelector('.share input'), copy = f.querySelector('.copy'), send = f.querySelector('.send');
     box.addEventListener('focus', function () { box.select(); });
     copy.addEventListener('click', function () {
